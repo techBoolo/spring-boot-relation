@@ -48,4 +48,9 @@ public class StudentController {
             @RequestBody StudentUpdateDto studentUpdateDto){
         return studentService.update(id, studentUpdateDto);
     }
+
+    @GetMapping("/address/{id}")
+    public StudentResponseDto studentByAddress(@PathVariable Long id){
+       return studentService.studentByAddress(id);
+    }
 }

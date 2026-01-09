@@ -57,4 +57,10 @@ public class StudentService {
 
         return studentMapper.toDto(savedStudent);
     }
+
+    public StudentResponseDto studentByAddress(Long id){
+       Student student = studentRepository.findByAddress(id)
+                .orElseThrow(() -> new NotFoundException("Record not found with the given address"));
+        return studentMapper.toDto(student);
+    }
 }
