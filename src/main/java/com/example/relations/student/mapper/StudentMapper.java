@@ -5,8 +5,8 @@ import com.example.relations.address.mapper.AddressMapper;
 import com.example.relations.student.Student;
 import com.example.relations.student.dto.StudentRequestDto;
 import com.example.relations.student.dto.StudentResponseDto;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import com.example.relations.student.dto.StudentUpdateDto;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -19,4 +19,8 @@ public interface StudentMapper {
     StudentResponseDto toDto(Student student);
 
     List<StudentResponseDto> toDtoList(List<Student> students);
+
+    @Mapping(target = "id", ignore = true)
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateEntityFromDto(StudentUpdateDto studentUpdateDto, @MappingTarget Student student);
 }
