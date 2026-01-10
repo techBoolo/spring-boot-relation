@@ -6,6 +6,7 @@ import java.util.List;
 
 public record TeacherResponseDto(
         Long id,
+        String name,
         List<CourseResponseDto> courses
 ) {
 }

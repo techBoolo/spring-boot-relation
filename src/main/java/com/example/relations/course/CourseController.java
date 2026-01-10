@@ -1,5 +1,6 @@
 package com.example.relations.course;
 
+import com.example.relations.course.dto.CourseDetailDto;
 import com.example.relations.course.dto.CourseRequestDto;
 import com.example.relations.course.dto.CourseResponseDto;
 import org.springframework.web.bind.annotation.*;
@@ -21,12 +22,12 @@ public class CourseController {
     }
 
     @GetMapping
-    public List<CourseResponseDto> getCourses(){
+    public List<CourseDetailDto> getCourses(){
         return courseService.getCourses();
     }
 
     @GetMapping("/{id}")
-    public CourseResponseDto getCourse(@PathVariable Long id){
+    public CourseDetailDto getCourse(@PathVariable Long id){
         return courseService.getCourse(id);
     }
 }

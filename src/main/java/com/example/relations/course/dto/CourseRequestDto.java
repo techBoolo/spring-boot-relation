@@ -1,10 +1,12 @@
 package com.example.relations.course.dto;
 
-import com.example.relations.teacher.dto.TeacherRequestDto;
+import jakarta.validation.constraints.NotBlank;
 
 public record CourseRequestDto(
 
+        @NotBlank
         String name,
-        TeacherRequestDto teacher
+
+        Long teacherId
 ) {
 }

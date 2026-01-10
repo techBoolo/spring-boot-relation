@@ -2,6 +2,7 @@ package com.example.relations.teacher;
 
 import com.example.relations.teacher.dto.TeacherRequestDto;
 import com.example.relations.teacher.dto.TeacherResponseDto;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,7 +18,7 @@ public class TeacherController {
     }
 
     @PostMapping
-    public TeacherResponseDto create(@RequestBody TeacherRequestDto teacherRequestDto){
+    public TeacherResponseDto create(@Valid @RequestBody TeacherRequestDto teacherRequestDto){
         return teacherService.create(teacherRequestDto);
     }
 

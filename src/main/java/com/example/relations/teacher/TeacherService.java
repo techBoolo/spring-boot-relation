@@ -1,5 +1,7 @@
 package com.example.relations.teacher;
 
+import com.example.relations.course.CourseRepository;
+import com.example.relations.course.entity.Course;
 import com.example.relations.teacher.dto.TeacherRequestDto;
 import com.example.relations.teacher.dto.TeacherResponseDto;
 import com.example.relations.teacher.entity.Teacher;
@@ -8,24 +10,45 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class TeacherService {
 
     private final TeacherRepository teacherRepository;
     private final TeacherMapper teacherMapper;
+    private final CourseRepository courseRepository;
 
     public TeacherService(
             TeacherRepository teacherRepository,
-            TeacherMapper teacherMapper) {
+            TeacherMapper teacherMapper,
+            CourseRepository courseRepository) {
         this.teacherRepository = teacherRepository;
         this.teacherMapper = teacherMapper;
+        this.courseRepository = courseRepository;
+    }
+
+    public Teacher findById(Long id){
+        Teacher teacher = teacherRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Record not found."));
+        return teacher;
     }
 
     public TeacherResponseDto create(TeacherRequestDto teacherRequestDto){
         Teacher teacher = teacherMapper.toEntity(teacherRequestDto);
         Teacher savedTeacher = teacherRepository.save(teacher);
-        return teacherMapper.toDto(savedTeacher);
+
+        Set<Long> courseIds = teacherRequestDto.courseIds();
+        if(courseIds != null){
+            List<Course> courses = courseRepository.findAllById(courseIds);
+            for(Course course : courses){
+                course.setTeacher(savedTeacher);
+            }
+            courseRepository.saveAll(courses);
+        }
+        Teacher tt = findById(savedTeacher.getId());
+        return teacherMapper.toDto(tt);
     }
 
     public List<TeacherResponseDto> getTeachers(){

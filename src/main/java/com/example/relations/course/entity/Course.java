@@ -22,7 +22,7 @@ public class Course {
 
     private String name;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "teacher_id")
     private Teacher teacher;
 }

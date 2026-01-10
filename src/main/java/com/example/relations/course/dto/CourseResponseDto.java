@@ -4,6 +4,6 @@ import com.example.relations.teacher.dto.TeacherResponseDto;
 
 public record CourseResponseDto(
         Long id,
-        TeacherResponseDto teacher
+        String name
 ) {
 }
