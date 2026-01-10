@@ -4,6 +4,7 @@ import com.example.relations.course.CourseRepository;
 import com.example.relations.course.entity.Course;
 import com.example.relations.teacher.dto.TeacherRequestDto;
 import com.example.relations.teacher.dto.TeacherResponseDto;
+import com.example.relations.teacher.dto.TeacherUpdateDto;
 import com.example.relations.teacher.entity.Teacher;
 import com.example.relations.teacher.mapper.TeacherMapper;
 import org.springframework.stereotype.Service;
@@ -60,5 +61,29 @@ public class TeacherService {
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Record not found."));
         return teacherMapper.toDto(teacher);
+    }
+
+    public TeacherResponseDto update(Long id, TeacherUpdateDto teacherUpdateDto){
+        Teacher teacher = findById(id);
+        teacherMapper.updateEntityFromDto(teacherUpdateDto, teacher);
+
+        Set<Long> courseIds = teacherUpdateDto.courseIds();
+
+        if(teacherUpdateDto.courseIds() != null) {
+            List<Course> courses = courseRepository.findByTeacher(teacher);
+            for(Course course : courses){
+                course.setTeacher(null);
+            }
+            // we might required to save the courses here check
+
+            List<Course> newCourses = courseRepository.findAllById(courseIds);
+            for(Course course : newCourses){
+                course.setTeacher(teacher);
+            }
+
+            courseRepository.saveAll(newCourses);
+        }
+        Teacher savedTeacher = teacherRepository.save(teacher);
+        return teacherMapper.toDto(savedTeacher);
     }
 }

@@ -2,6 +2,7 @@ package com.example.relations.teacher;
 
 import com.example.relations.teacher.dto.TeacherRequestDto;
 import com.example.relations.teacher.dto.TeacherResponseDto;
+import com.example.relations.teacher.dto.TeacherUpdateDto;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,5 +31,10 @@ public class TeacherController {
     @GetMapping("/{id}")
     public TeacherResponseDto getTeacher(@PathVariable Long id){
         return teacherService.getTeacher(id);
+    }
+
+    @PatchMapping("/{id}")
+    public TeacherResponseDto update(@PathVariable Long id, @RequestBody TeacherUpdateDto teacherUpdateDto){
+        return teacherService.update(id, teacherUpdateDto);
     }
 }
