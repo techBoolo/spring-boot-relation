@@ -1,0 +1,33 @@
+package com.example.relations.teacher;
+
+import com.example.relations.teacher.dto.TeacherRequestDto;
+import com.example.relations.teacher.dto.TeacherResponseDto;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/teachers")
+public class TeacherController {
+
+    private final TeacherService teacherService;
+
+    public TeacherController(TeacherService teacherService) {
+        this.teacherService = teacherService;
+    }
+
+    @PostMapping
+    public TeacherResponseDto create(@RequestBody TeacherRequestDto teacherRequestDto){
+        return teacherService.create(teacherRequestDto);
+    }
+
+    @GetMapping
+    public List<TeacherResponseDto> getTeachers(){
+        return teacherService.getTeachers();
+    }
+
+    @GetMapping("/{id}")
+    public TeacherResponseDto getTeacher(@PathVariable Long id){
+        return teacherService.getTeacher(id);
+    }
+}
