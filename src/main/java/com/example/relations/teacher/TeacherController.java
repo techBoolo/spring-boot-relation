@@ -33,8 +33,13 @@ public class TeacherController {
         return teacherService.getTeacher(id);
     }
 
-    @PatchMapping("/{id}")
+    @PutMapping("/{id}")
     public TeacherResponseDto update(@PathVariable Long id, @RequestBody TeacherUpdateDto teacherUpdateDto){
         return teacherService.update(id, teacherUpdateDto);
+    }
+
+    @PatchMapping("/{id}")
+    public TeacherResponseDto partialUpdate(@PathVariable Long id, @RequestBody TeacherUpdateDto teacherUpdateDtoDto){
+        return teacherService.partialUpdate(id, teacherUpdateDtoDto);
     }
 }

@@ -86,4 +86,20 @@ public class TeacherService {
         Teacher savedTeacher = teacherRepository.save(teacher);
         return teacherMapper.toDto(savedTeacher);
     }
+
+    public TeacherResponseDto partialUpdate(Long id, TeacherUpdateDto teacherUpdateDto){
+        Teacher teacher = findById(id);
+        teacherMapper.updateEntityFromDto(teacherUpdateDto, teacher);
+
+        Set<Long> courseIds = teacherUpdateDto.courseIds();
+        if(courseIds != null) {
+            List<Course> courses = courseRepository.findAllById(courseIds);
+            for (Course course : courses) {
+                course.setTeacher(teacher);
+            }
+            courseRepository.saveAll(courses);
+        }
+        Teacher savedTeacher = teacherRepository.save(teacher);
+        return teacherMapper.toDto(savedTeacher);
+    }
 }
