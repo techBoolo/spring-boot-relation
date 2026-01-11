@@ -9,9 +9,7 @@ import com.example.relations.teacher.TeacherRepository;
 import com.example.relations.teacher.entity.Teacher;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class CourseService {
@@ -27,6 +25,10 @@ public class CourseService {
         this.teacherRepository = teacherRepository;
     }
 
+    public Course findById(Long id){
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("record not found."));
+    }
     public CourseResponseDto create(CourseRequestDto courseRequestDto){
 
         Long teacherId = courseRequestDto.teacherId();
@@ -47,9 +49,15 @@ public class CourseService {
     }
 
     public CourseDetailDto getCourse(Long id){
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Record not found"));
+        Course course = findById(id);
 
         return courseMapper.toDetailDto(course);
+    }
+
+    public CourseResponseDto unassignCourse(Long id){
+        Course course = findById(id);
+        course.setTeacher(null);
+        courseRepository.save(course);
+        return courseMapper.toDto(course);
     }
 }

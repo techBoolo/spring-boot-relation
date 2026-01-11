@@ -30,5 +30,10 @@ public class CourseController {
     public CourseDetailDto getCourse(@PathVariable Long id){
         return courseService.getCourse(id);
     }
+
+    @PatchMapping("/{id}/teacher")
+    public CourseResponseDto unassignCourse(@PathVariable Long id){
+        return courseService.unassignCourse(id);
+    }
 }
 

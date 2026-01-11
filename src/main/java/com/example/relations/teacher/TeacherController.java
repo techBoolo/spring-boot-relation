@@ -42,4 +42,9 @@ public class TeacherController {
     public TeacherResponseDto partialUpdate(@PathVariable Long id, @RequestBody TeacherUpdateDto teacherUpdateDtoDto){
         return teacherService.partialUpdate(id, teacherUpdateDtoDto);
     }
+
+    @PatchMapping("/{id}/remove-courses")
+    public TeacherResponseDto removeCourses(@PathVariable Long id, @RequestBody TeacherUpdateDto teacherUpdateDto){
+        return teacherService.removeCourses(id, teacherUpdateDto);
+    }
 }
