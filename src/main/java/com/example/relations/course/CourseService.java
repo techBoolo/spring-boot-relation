@@ -2,6 +2,7 @@ package com.example.relations.course;
 
 import com.example.relations.course.dto.CourseRequestDto;
 import com.example.relations.course.dto.CourseResponseDto;
+import com.example.relations.course.entity.Course;
 import com.example.relations.course.mapper.CourseMapper;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
 package com.example.relations.course.mapper;
 
-import com.example.relations.course.Course;
+import com.example.relations.course.entity.Course;
 import com.example.relations.course.dto.CourseRequestDto;
 import com.example.relations.course.dto.CourseResponseDto;
 import org.mapstruct.Mapper;

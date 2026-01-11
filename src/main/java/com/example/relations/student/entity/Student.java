@@ -1,6 +1,6 @@
-package com.example.relations.student;
+package com.example.relations.student.entity;
 
-import com.example.relations.course.Course;
+import com.example.relations.course.entity.Course;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
